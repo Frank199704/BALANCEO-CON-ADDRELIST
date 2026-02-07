@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>REDES WISP - Generador MikroTik FULL (Peso % + Address-List)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Generador MikroTik FULL</h1>
+        <p class="sub">Balanceo real (<b>NTH → mark-connection</b>) + <b>Peso %</b> + Address-List + Failover + QoS + PCQ</p>
+      </div>
+      <div class="badge">REDES WISP</div>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label>Versión RouterOS</label>
+          <select id="version">
+            <option value="7">v7</option>
+            <option value="6">v6</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Interfaz LAN</label>
+          <input id="lan" value="LAN" placeholder="Ej: LAN / bridge / ether2" />
+        </div>
+
+        <div>
+          <label>Cantidad de WAN</label>
+          <input id="wans" type="number" min="2" max="200" value="2" />
+        </div>
+
+        <div>
+          <label>WAN principal (default route)</label>
+          <select id="mainWan"></select>
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label class="row">
+          <input id="failover" type="checkbox" checked />
+          <span>Failover entre WANs (backup routes con distance + check-gateway=ping)</span>
+        </label>
+
+        <label class="row">
+          <input id="mkQueueTree" type="checkbox" checked />
+          <span>Generar Queue Type (PCQ) + Queue Tree (Download/Upload por WAN)</span>
+        </label>
+
+        <label class="row">
+          <input id="mkLocalBypass" type="checkbox" checked />
+          <span>Agregar BYPASS de tráfico local (LOCAL-IP RFC1918) en mangle</span>
+        </label>
+
+        <label class="row">
+          <input id="mkNTHPercent" type="checkbox" checked />
+          <span>NTH por peso % (recomendado)</span>
+        </label>
+
+        <label class="row">
+          <input id="mkAddrLists" type="checkbox" checked />
+          <span>Crear Address-List ISPx (ver IPs por WAN en Address List)</span>
+        </label>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div>
+          <label>Marca/Brand (comentarios)</label>
+          <input id="brand" value="REDES WISP" />
+        </div>
+        <div>
+          <label>Teléfono (en comentarios)</label>
+          <input id="phone" value="+18096286215" />
+        </div>
+      </div>
+
+      <div class="help">
+        • <b>Balanceo correcto:</b> <b>NTH → mark-connection</b> y luego <b>connection-mark → mark-routing</b>.<br/>
+        • <b>Peso NTH:</b> usa <b>Peso %</b>. Si no hay pesos → 1:1.<br/>
+        • <b>Pocas reglas NTH:</b> reduce proporción por MCD y limita slots (máx 20).<br/>
+        • <b>Address-List:</b> se llena con reglas <code>add-src-to-address-list</code> por <b>connection-mark</b> (24h).<br/>
+        • Routing Marks se generan <b>antes</b> del QoS.<br/>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardHead">
+        <h2>WANs</h2>
+        <small class="muted">Edita interfaz, gateway, peso %, y velocidades (Mbps).</small>
+      </div>
+      <div id="wanFields"></div>
+    </section>
+
+    <section class="card">
+      <div class="actions">
+        <button id="btnGen">Generar Script</button>
+        <button id="btnCopy" class="secondary">Copiar</button>
+        <button id="btnDownload" class="secondary">Descargar .rsc</button>
+      </div>
+      <textarea id="output" spellcheck="false" placeholder="Aquí sale el script..." readonly></textarea>
+      <div class="minihelp">
+        El script se actualiza solo cuando cambias opciones (auto-regeneración).
+      </div>
+    </section>
+
+    <footer>
+      <small>REDES WISP • Generador automático</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

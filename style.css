@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#0b1220;
+  --card:#101a33;
+  --card2:#0c1530;
+  --text:#eaf0ff;
+  --muted:rgba(234,240,255,.75);
+  --line:rgba(255,255,255,.10);
+  --btn:#2a66ff;
+}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1120px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+h1{margin:0;font-size:22px}
+.sub{margin:6px 0 0;opacity:.85}
+.badge{padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+h2{margin:0 0 10px;font-size:16px}
+label{display:block;font-size:12px;opacity:.85;margin:8px 0 6px}
+input,select,textarea{width:100%;padding:10px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);outline:none}
+textarea{min-height:320px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:12px;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.grid{grid-template-columns:1fr;}}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.row input{width:auto;margin:0}
+.help{margin-top:10px;font-size:12px;opacity:.82;line-height:1.45}
+.minihelp{margin-top:10px;font-size:12px;opacity:.75}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:10px 14px;background:var(--btn);color:white;font-weight:800;cursor:pointer}
+button.secondary{background:#223055;border:1px solid var(--line)}
+.wanBox{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--card2)}
+.wanBox h3{margin:0 0 8px;font-size:14px}
+footer{opacity:.7;text-align:center;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr;}}
+.muted{color:var(--muted)}
+.cardHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.toggles{margin-top:6px}
+code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
